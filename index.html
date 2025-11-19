@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <title>Deductive Challenge</title>
 
-  <!-- Graffiti-style font -->
+  <!-- Title font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,69 +19,166 @@
       align-items: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 0% 0%, #ff6f91 0, transparent 55%),
-        radial-gradient(circle at 100% 100%, #6a5af9 0, transparent 55%),
-        linear-gradient(135deg, #111827, #1f2937 60%, #111827);
+        radial-gradient(circle at 0% 0%, #1f2933 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #111827 0, transparent 55%),
+        linear-gradient(135deg, #020617, #020617 60%, #020617);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #e5e7eb;
+    }
+
+    /* ---------- BLACK AESTHETIC HOME SCREEN ---------- */
+
+    #home-screen {
+      width: 720px;
+      max-width: 100%;
+      padding: 32px 34px 34px;
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(15,23,42,0.96), rgba(3,7,18,0.98));
+      border: 1px solid rgba(148,163,184,0.2);
+      box-shadow:
+        0 26px 70px rgba(0,0,0,0.9),
+        0 0 0 1px rgba(15,23,42,0.9);
+    }
+
+    #home-title {
+      font-family: "Space Grotesk", system-ui;
+      font-size: 32px;
+      margin-bottom: 10px;
       color: #f9fafb;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    #home-subtitle {
+      font-size: 13px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    #home-description {
+      font-size: 14px;
+      color: #d1d5db;
+      max-width: 520px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    #home-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+
+    .home-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #9ca3af;
+    }
+
+    #start-btn {
+      margin-top: 8px;
+      padding: 10px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: radial-gradient(circle at 0 0, #22c55e20, #020617);
+      color: #f9fafb;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      box-shadow:
+        0 16px 40px rgba(0,0,0,1),
+        0 0 0 1px rgba(15,23,42,1);
+      transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease, background .1s ease;
+    }
+
+    #start-btn:hover {
+      transform: translateY(-1px);
+      border-color: #22c55e;
+      background: radial-gradient(circle at 0 0, #22c55e40, #020617);
+      box-shadow:
+        0 18px 44px rgba(0,0,0,1),
+        0 0 12px rgba(34,197,94,0.6);
+    }
+
+    #start-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    /* ---------- GAME SCREEN ---------- */
+
+    #game-screen {
+      display: none;
     }
 
     .game-wrapper {
       width: 720px;
       max-width: 100%;
-      padding: 28px 32px 30px;
+      padding: 24px 30px 28px;
       border-radius: 24px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(17,24,39,0.8));
-      border: 1px solid rgba(255,255,255,0.25);
+      background:
+        linear-gradient(145deg, rgba(3,7,18,0.96), rgba(15,23,42,0.98));
+      border: 1px solid rgba(55,65,81,0.9);
       box-shadow:
-        0 30px 80px rgba(0,0,0,0.6),
-        0 0 0 1px rgba(255,255,255,0.08);
-      backdrop-filter: blur(18px);
+        0 26px 70px rgba(0,0,0,0.95),
+        0 0 0 1px rgba(0,0,0,1);
     }
 
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      margin-bottom: 8px;
+      font-size: 12px;
+      margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: .06em;
+      letter-spacing: .16em;
+      color: #9ca3af;
     }
 
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(15,23,42,0.8);
-      border: 1px solid rgba(148,163,184,0.5);
-      box-shadow: 0 0 0 1px rgba(15,23,42,0.7);
+      background: #020617;
+      border: 1px solid rgba(75,85,99,0.9);
     }
 
     #timer-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: radial-gradient(circle at 0 0, #f97316, #ef4444);
-      color: white;
-      font-weight: 700;
-      box-shadow:
-        0 0 0 2px rgba(15,23,42,0.8),
-        0 0 15px rgba(248,113,113,0.9);
+      background: #020617;
+      border: 1px solid rgba(75,85,99,0.9);
+      color: #f9fafb;
+      font-weight: 600;
+      font-size: 12px;
     }
 
     .progress-wrapper {
       margin-top: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .progress-bar-container {
       width: 100%;
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
-      background: rgba(15,23,42,0.85);
-      box-shadow: inset 0 0 6px rgba(0,0,0,0.7);
+      background: #020617;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.9);
       overflow: hidden;
     }
 
@@ -89,28 +186,26 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
-      box-shadow: 0 0 12px rgba(251,191,36,0.9);
       transition: width 0.3s ease;
     }
 
     h1 {
       text-align: center;
-      font-family: "Permanent Marker", system-ui;
-      font-size: 30px;
-      margin-bottom: 4px;
-      color: #fef3c7;
-      text-shadow:
-        2px 2px 0 #111827,
-        -2px -2px 0 #111827,
-        0 0 14px rgba(239,68,68,0.9);
+      font-family: "Space Grotesk", system-ui;
+      font-size: 24px;
+      margin-bottom: 6px;
+      color: #f9fafb;
+      text-transform: uppercase;
+      letter-spacing: .18em;
     }
 
     #difficulty-label {
       text-align: center;
-      margin-bottom: 16px;
-      font-size: 14px;
-      color: #e5e7eb;
-      opacity: 0.9;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: .2em;
     }
 
     #grid {
@@ -123,124 +218,129 @@
     .cell {
       width: 70px;
       height: 70px;
-      border-radius: 18px;
-      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.12), rgba(15,23,42,0.95));
-      border: 2px solid rgba(148,163,184,0.7);
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 20%, rgba(148,163,184,0.1), #020617);
+      border: 1px solid rgba(55,65,81,1);
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 36px;
+      font-size: 34px;
       cursor: default;
       user-select: none;
+      color: #e5e7eb;
       box-shadow:
-        0 10px 18px rgba(0,0,0,0.8),
-        0 0 0 1px rgba(15,23,42,0.9);
+        0 10px 18px rgba(0,0,0,1),
+        0 0 0 1px rgba(0,0,0,1);
     }
 
     .cell.blank {
-      background: linear-gradient(145deg, rgba(15,23,42,0.9), rgba(31,41,55,0.85));
+      background: radial-gradient(circle at 50% 0, #020617, #020617);
       border-style: dashed;
-      border-color: rgba(55,65,81,0.8);
-      box-shadow: inset 0 0 10px rgba(0,0,0,0.85);
+      border-color: #111827;
+      box-shadow: inset 0 0 10px rgba(0,0,0,1);
     }
 
     .cell.question {
-      background: radial-gradient(circle, #facc15 0, #b45309 40%, #111827 100%);
-      border-color: #fde68a;
-      color: #111827;
-      font-weight: 800;
-      text-shadow: 0 0 10px rgba(251,191,36,1);
+      background: radial-gradient(circle, #111827, #020617);
+      border-color: #22c55e;
+      color: #e5e7eb;
+      font-weight: 700;
     }
 
     #options {
       display: flex;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .option {
       width: 72px;
       height: 72px;
-      border-radius: 20px;
-      border: 2px solid rgba(148,163,184,0.8);
-      background: radial-gradient(circle at 20% 0, rgba(255,255,255,0.16), rgba(15,23,42,0.98));
+      border-radius: 18px;
+      border: 1px solid rgba(55,65,81,1);
+      background: radial-gradient(circle at 20% 0, rgba(148,163,184,0.05), #020617);
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 36px;
+      font-size: 34px;
       cursor: pointer;
       transition:
-        transform 0.12s ease,
-        box-shadow 0.12s ease,
-        border-color 0.12s ease,
-        background 0.12s ease;
+        transform 0.1s ease,
+        box-shadow 0.1s ease,
+        border-color 0.1s ease,
+        background 0.1s ease;
       box-shadow:
-        0 10px 20px rgba(0,0,0,0.85),
-        0 0 0 1px rgba(15,23,42,0.9);
+        0 12px 24px rgba(0,0,0,1),
+        0 0 0 1px rgba(0,0,0,1);
+      color: #e5e7eb;
     }
 
     .option:hover {
-      transform: translateY(-3px) scale(1.03);
+      transform: translateY(-2px);
+      border-color: #e5e7eb;
+      background: radial-gradient(circle at 20% 0, rgba(148,163,184,0.15), #020617);
       box-shadow:
-        0 16px 30px rgba(0,0,0,0.95),
-        0 0 12px rgba(168,85,247,0.95);
-      border-color: #a855f7;
-      background: radial-gradient(circle at 0 0, rgba(233,213,255,0.25), rgba(15,23,42,1));
+        0 14px 26px rgba(0,0,0,1),
+        0 0 10px rgba(148,163,184,0.4);
     }
 
     .option.disabled {
       pointer-events: none;
-      opacity: 0.6;
+      opacity: 0.55;
       transform: none;
       box-shadow:
-        0 6px 16px rgba(0,0,0,0.7),
-        0 0 0 1px rgba(15,23,42,0.8);
+        0 10px 20px rgba(0,0,0,1),
+        0 0 0 1px rgba(0,0,0,1);
     }
 
     #message {
       text-align: center;
-      min-height: 24px;
-      margin-bottom: 10px;
-      font-weight: 600;
-      letter-spacing: .04em;
+      min-height: 22px;
+      margin-bottom: 12px;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #9ca3af;
     }
 
     #final-reset {
       display: none;
       margin: 0 auto;
-      padding: 8px 28px;
+      padding: 8px 26px;
       border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #22c55e, #a855f7);
-      color: #111827;
-      font-size: 15px;
-      font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: #020617;
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow:
-        0 12px 26px rgba(0,0,0,0.85),
-        0 0 18px rgba(56,189,248,1);
       text-transform: uppercase;
-      letter-spacing: .08em;
-      transition: transform .1s ease, box-shadow .1s ease, filter .1s ease;
+      letter-spacing: .18em;
+      box-shadow:
+        0 14px 30px rgba(0,0,0,1),
+        0 0 0 1px rgba(0,0,0,1);
+      transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease, background .1s ease;
     }
 
     #final-reset:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
+      transform: translateY(-1px);
+      border-color: #22c55e;
+      background: radial-gradient(circle at 0 0, #22c55e25, #020617);
       box-shadow:
-        0 16px 32px rgba(0,0,0,0.9),
-        0 0 22px rgba(96,165,250,1);
+        0 18px 38px rgba(0,0,0,1),
+        0 0 10px rgba(34,197,94,0.5);
     }
 
     #timer-bar-container {
       width: 100%;
-      height: 6px;
+      height: 4px;
       border-radius: 999px;
       margin-top: 6px;
-      background: rgba(15,23,42,0.85);
-      box-shadow: inset 0 0 6px rgba(0,0,0,0.9);
+      background: #020617;
+      box-shadow: inset 0 0 6px rgba(0,0,0,1);
       overflow: hidden;
     }
 
@@ -248,47 +348,72 @@
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
-      box-shadow: 0 0 10px rgba(248,250,252,0.9);
       transition: width 1s linear;
     }
   </style>
 </head>
 <body>
-  <div class="game-wrapper">
-    <div class="top-bar">
-      <div class="badge">Round: <span id="round-label">1</span> / 30</div>
-      <div id="timer-pill">⏱ <span id="timer-label">20</span>s</div>
-      <div class="badge">Score: <span id="score-label">0</span></div>
+
+  <!-- HOME SCREEN -->
+  <div id="home-screen">
+    <div id="home-title">DEDUCTIVE CHALLENGE</div>
+    <div id="home-subtitle">BLACK EDITION</div>
+    <p id="home-description">
+      30 fast-paced rounds. One missing tile in every grid.  
+      Read the pattern, trust your instinct, and beat the clock.  
+      <br><br>
+      <strong>+3</strong> points for a correct pick, <strong>−1</strong> for a mistake or timeout.
+    </p>
+
+    <div id="home-pills">
+      <span class="home-pill">Timed · 20s / Round</span>
+      <span class="home-pill">3 Difficulty Tiers</span>
+      <span class="home-pill">No Layout Repeats</span>
+      <span class="home-pill">Pattern Recognition</span>
     </div>
 
-    <div class="progress-wrapper">
-      <div class="progress-bar-container">
-        <div id="progress-bar" class="progress-bar"></div>
+    <button id="start-btn">Start Game</button>
+    <div id="start-hint">Focus on rows &amp; columns. Shapes repeat in a hidden order.</div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen">
+    <div class="game-wrapper">
+      <div class="top-bar">
+        <div class="badge">Round: <span id="round-label">1</span> / 30</div>
+        <div id="timer-pill">⏱ <span id="timer-label">20</span>s</div>
+        <div class="badge">Score: <span id="score-label">0</span></div>
       </div>
-      <div id="timer-bar-container">
-        <div id="timer-bar"></div>
+
+      <div class="progress-wrapper">
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="timer-bar-container">
+          <div id="timer-bar"></div>
+        </div>
       </div>
+
+      <h1>DEDUCTIVE CHALLENGE</h1>
+      <div id="difficulty-label"></div>
+
+      <div id="grid"></div>
+
+      <div id="options"></div>
+
+      <div id="message"></div>
+
+      <button id="final-reset">Play Again</button>
     </div>
-
-    <h1>Deductive Challenge</h1>
-    <div id="difficulty-label"></div>
-
-    <div id="grid"></div>
-
-    <div id="options"></div>
-
-    <div id="message"></div>
-
-    <button id="final-reset">Play Again</button>
   </div>
 
   <script>
     const SHAPES = [
-      { id: 0, char: "●", color: "#a3e635", name: "circle" },
-      { id: 1, char: "■", color: "#f97373", name: "square" },
-      { id: 2, char: "▲", color: "#60a5fa", name: "triangle" },
-      { id: 3, char: "✚", color: "#38bdf8", name: "plus" },
-      { id: 4, char: "★", color: "#e879f9", name: "star" }
+      { id: 0, char: "●", color: "#e5e7eb", name: "circle" },
+      { id: 1, char: "■", color: "#e5e7eb", name: "square" },
+      { id: 2, char: "▲", color: "#e5e7eb", name: "triangle" },
+      { id: 3, char: "✚", color: "#e5e7eb", name: "plus" },
+      { id: 4, char: "★", color: "#e5e7eb", name: "star" }
     ];
 
     const TOTAL_ROUNDS = 30;
@@ -316,6 +441,10 @@
     const timerLabel = document.getElementById("timer-label");
     const timerBar = document.getElementById("timer-bar");
 
+    const homeScreen = document.getElementById("home-screen");
+    const gameScreen = document.getElementById("game-screen");
+    const startBtn = document.getElementById("start-btn");
+
     function shuffle(arr) {
       for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -325,9 +454,9 @@
     }
 
     function getDifficulty(round) {
-      if (round <= 10) return { level: "Easy", size: 3 };
-      if (round <= 20) return { level: "Medium", size: 4 };
-      return { level: "Hard", size: 5 };
+      if (round <= 10) return { level: "EASY", size: 3 };
+      if (round <= 20) return { level: "MEDIUM", size: 4 };
+      return { level: "HARD", size: 5 };
     }
 
     function generateLatinSquare(n) {
@@ -411,7 +540,7 @@
       const { level, size } = getDifficulty(currentRound);
       currentSize = size;
       roundLabel.textContent = currentRound;
-      difficultyLabel.textContent = `Difficulty: ${level} · Grid ${size} × ${size}`;
+      difficultyLabel.textContent = `DIFFICULTY · ${level} · GRID ${size}×${size}`;
       progressBar.style.width = ((currentRound - 1) / TOTAL_ROUNDS) * 100 + "%";
       messageEl.textContent = "";
       optionsEl.innerHTML = "";
@@ -465,8 +594,6 @@
         const ch = b.textContent.trim();
         if (ch === correctShape.char) {
           b.style.borderColor = "#22c55e";
-          b.style.boxShadow =
-            "0 16px 32px rgba(0,0,0,0.95), 0 0 16px rgba(34,197,94,1)";
         }
       });
     }
@@ -493,7 +620,7 @@
           renderRound();
         }, 900);
       } else {
-        messageEl.textContent = `Game over! Final score: ${score}`;
+        messageEl.textContent = `Game over · Final score: ${score}`;
         finalResetBtn.style.display = "block";
       }
     }
@@ -503,16 +630,16 @@
 
       if (id === currentAnswer) {
         btn.style.borderColor = "#22c55e";
-        endRound("Correct! +3", "#bbf7d0", 3);
+        endRound("CORRECT · +3", "#bbf7d0", 3);
       } else {
         btn.style.borderColor = "#ef4444";
-        endRound("Wrong! -1", "#fecaca", -1);
+        endRound("WRONG · -1", "#fecaca", -1);
       }
     }
 
     function handleTimeout() {
       if (!accepting) return;
-      endRound("Time up! -1", "#fca5a5", -1);
+      endRound("TIME UP · -1", "#fca5a5", -1);
     }
 
     finalResetBtn.addEventListener("click", () => {
@@ -523,8 +650,19 @@
       renderRound();
     });
 
-    // Start game
-    renderRound();
+    function startGame() {
+      currentRound = 1;
+      score = 0;
+      scoreLabel.textContent = score;
+      usedLayouts.clear();
+
+      homeScreen.style.display = "none";
+      gameScreen.style.display = "block";
+
+      renderRound();
+    }
+
+    startBtn.addEventListener("click", startGame);
   </script>
 </body>
 </html>
